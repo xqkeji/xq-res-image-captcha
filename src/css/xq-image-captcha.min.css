@@ -1,5 +1,5 @@
 /*!
- * xq-image-captcha v0.1.0 (https://xqkeji.cn/demo/xq-image-captcha)
+ * xq-image-captcha v2.1.0 (https://xqkeji.cn/demo/xq-image-captcha)
  * Author xqkeji.cn
  * LICENSE AGPL-3.0-only OR LicenseRef-xqkeji-commercial
  * Copyright 2026 xqkeji.cn
