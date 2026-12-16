@@ -1,5 +1,5 @@
 /*!
- * xq-image-captcha v2.1.0 (https://xqkeji.cn/demo/xq-image-captcha)
+ * xq-image-captcha v2.1.1 (https://xqkeji.cn/demo/xq-image-captcha)
  * Author xqkeji.cn
  * LICENSE AGPL-3.0-only OR LicenseRef-xqkeji-commercial
  * Copyright 2026 xqkeji.cn
@@ -1529,6 +1529,7 @@
     inputName: "xq_captcha_token",
     autoInsertInput: true,
     guardText: "\u8BF7\u5148\u5B8C\u6210\u4EBA\u673A\u9A8C\u8BC1",
+    successHideMs: 1200,
     legacyOkText: false,
     timeout: 1e4,
     copyright: {
@@ -2643,7 +2644,6 @@
       return this.dom.queryAllGlobal(this.options.handleDom || this.triggerSelector);
     }
   };
-  var SUCCESS_HIDE_MS = 2e3;
   var FAIL_REFRESH_MS = 1200;
   var FORM_ERROR_EVENT = "xq.form.error";
   var BaseCaptcha = class {
@@ -2651,6 +2651,7 @@
       this.adapter = adapter;
       this.hooks = hooks;
       this.successHideTimer = null;
+      this.pendingSuccessLabel = false;
       this.failRefreshTimer = null;
       this.formErrorHandler = null;
       this.disposed = false;
@@ -2743,8 +2744,18 @@
       }
       this.adapter.suspend();
       this.rounds.idle();
+      this.clearSuccessTimer();
+      this.flushSuccessLabel();
       this.dialog.close();
       this.callbacks.emit("hide");
+    }
+    /** 成功文案落回触发按钮——只在弹窗真正关掉的那一刻。 */
+    flushSuccessLabel() {
+      if (!this.pendingSuccessLabel) {
+        return;
+      }
+      this.pendingSuccessLabel = false;
+      this.trigger.showSuccess();
     }
     refresh() {
       if (this.disposed) {
@@ -2884,14 +2895,14 @@
         return;
       }
       this.tokens.grant(result.token);
-      this.trigger.showSuccess();
+      this.pendingSuccessLabel = true;
       this.dialog.show(this.options.successText, true);
       this.guard.sync(this.getToken());
       this.clearSuccessTimer();
       this.successHideTimer = window.setTimeout(() => {
         this.successHideTimer = null;
         this.hide();
-      }, SUCCESS_HIDE_MS);
+      }, this.options.successHideMs);
       this.callbacks.emit("success", this.getToken());
     }
     handleFail(message, round) {
@@ -3442,7 +3453,7 @@ bootstrap/js/dist/modal.js:
 xq-captcha-core/dist/logic.mjs:
 xq-captcha-core/dist/index.mjs:
   (*!
-   * xq-captcha-core v2.2.0 (https://xqkeji.cn/)
+   * xq-captcha-core v2.3.0 (https://xqkeji.cn/)
    * Author xqkeji.cn
    * LICENSE AGPL-3.0-only
    * Copyright 2026 xqkeji.cn
