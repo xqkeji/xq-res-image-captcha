@@ -1,0 +1,111 @@
+/*!
+ * xq-image-captcha v0.1.0 (https://xqkeji.cn/demo/xq-image-captcha)
+ * Author xqkeji.cn
+ * LICENSE AGPL-3.0-only OR LicenseRef-xqkeji-commercial
+ * Copyright 2026 xqkeji.cn
+ */
+ .xq-captcha {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 260px;
+  min-height: 42px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xq-captcha.xq-captcha-pulse {
+  position: relative;
+  overflow: hidden;
+}
+.xq-captcha.xq-captcha-pulse::before, .xq-captcha.xq-captcha-pulse::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--bs-primary);
+  box-shadow: 0 0 10px rgb(var(--bs-primary-rgb)/45%);
+  transform: translateY(-50%);
+  pointer-events: none;
+  animation: xq-captcha-pulse 2s ease-out infinite;
+}
+.xq-captcha.xq-captcha-pulse::after {
+  animation-delay: 0.5s;
+}
+
+@keyframes xq-captcha-pulse {
+  from {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-50%) scale(5);
+  }
+}
+.xq-captcha-modal {
+  --bs-modal-width: 300px;
+}
+.xq-captcha-modal .modal-header,
+.xq-captcha-modal .modal-footer {
+  padding: 0.5rem 0.75rem;
+}
+.xq-captcha-modal .modal-body {
+  padding: 0.75rem;
+}
+
+.xq-captcha-modal .modal-content.xq-captcha-shake {
+  animation: xq-captcha-shake 0.4s ease-in-out;
+}
+
+@keyframes xq-captcha-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-4px);
+  }
+  40%, 80% {
+    transform: translateX(4px);
+  }
+}
+@media (max-width: 360px) {
+  .xq-captcha-modal {
+    --bs-modal-width: 240px;
+  }
+}
+.xq-captcha-image {
+  touch-action: manipulation;
+}
+
+.xq-captcha-image.xq-captcha-image-refresh {
+  cursor: pointer;
+}
+
+.xq-captcha-message {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 6;
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.8125rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.xq-captcha-loading {
+  background-color: var(--bs-body-bg);
+}
+
+.xq-captcha-loading.xq-captcha-loading-error {
+  background-color: transparent;
+}
+
+/*# sourceMappingURL=xq-image-captcha.css.map */
